@@ -10,37 +10,46 @@
 </p>
 
 I'm **Hongchen (Steven) Yang**, a computer science student at **Brandeis University**.
-My work spans adaptive storage systems and developer tools for Python data
-processing, notebook editing, and AI agent workflows.
 
-[Website](https://steventimes.github.io/) · [Research](https://steventimes.github.io/#research) · [LinkedIn](https://www.linkedin.com/in/hongchen-yang-3803b4294/) · [Gmail](mailto:stevenyang0316@gmail.com)
+[Website](https://steventimes.github.io/) · [Research](https://steventimes.github.io/#research) · [Résumé](https://steventimes.github.io/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/hongchen-yang-3803b4294/) · [Gmail](mailto:stevenyang0316@gmail.com)
 
 ## Selected work
 
 ### [fpstreams](https://github.com/steventimes/fpstreams)
 
-<p>
-<a href="https://steventimes.github.io/fpstreams/playground/">
-  <picture>
-    <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/pipelines-dark-compact.svg">
-    <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="assets/pipelines-light-compact.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/pipelines-dark.svg">
-    <img src="assets/pipelines-light.svg" width="100%" alt="fpstreams pipeline illustration: read records, filter and transform, then collect results. Try the browser playground.">
-  </picture>
-</a>
-</p>
+Filter paid orders, calculate revenue, and summarize results by region with a
+lazy Python pipeline. Rust kernels are available for supported operations.
 
-**Build lazy data pipelines in Python.** Filter and transform iterables and
-records, limit concurrent async work, and aggregate key/value data. Supported
-operations can use native execution paths.
+**Python · Rust** · [Install from PyPI](https://pypi.org/project/fpstreams/) · [Read the docs](https://steventimes.github.io/fpstreams/) · [Try the playground](https://steventimes.github.io/fpstreams/playground/)
 
-[![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/steventimes/badge.svg)](https://hub.xerj.org/contributors/steventimes)
+```sh
+python -m pip install fpstreams==2.5.0
+```
 
-A pinned fpstreams source snapshot is
-[listed in the XERJ Corpus Hub](https://hub.xerj.org/corpus/steventimes--fpstreams).
-The entry provides instructions for local indexing.
+```python
+from fpstreams import agg, col, flow
 
-**Python · Rust** · [Try the playground](https://steventimes.github.io/fpstreams/playground/) · [Read the docs](https://steventimes.github.io/fpstreams/) · [Install from PyPI](https://pypi.org/project/fpstreams/)
+orders = [
+    {"region": "eu", "status": "paid", "price": 12, "quantity": 2},
+    {"region": "us", "status": "paid", "price": 20, "quantity": 1},
+    {"region": "eu", "status": "cancelled", "price": 99, "quantity": 1},
+    {"region": "eu", "status": "paid", "price": 8, "quantity": 3},
+]
+summary = (
+    flow(orders)
+    .filter(col("status") == "paid")
+    .with_columns(revenue=col("price") * col("quantity"))
+    .group_by("region")
+    .aggregate(orders=agg.count(), revenue=agg.sum("revenue"))
+    .sort_by("region")
+    .to_list()
+)
+print(summary)
+# [{'region': 'eu', 'orders': 2, 'revenue': 48},
+#  {'region': 'us', 'orders': 1, 'revenue': 20}]
+```
+
+The [XERJ Corpus Hub](https://hub.xerj.org/contributors/steventimes) lists a [pinned fpstreams source snapshot](https://hub.xerj.org/corpus/steventimes--fpstreams) with instructions for local indexing.
 
 ### [Jupyter Notebook Git Marks](https://github.com/steventimes/git-for-jupyterNotebook)
 
@@ -69,8 +78,9 @@ prospective prediction.
 
 ## Storage systems research
 
-My research focuses on **FluidLSM and RocksDB tuning for changing workloads**.
-I use controlled benchmarks to study how access patterns affect compaction and
-performance in LSM trees, and to evaluate adaptive tuning methods.
+I lead the FluidLSM evaluation of LLM-based RocksDB tuning under faculty
+supervision, working with PhD researchers. I made compaction settings
+configurable in C++ and contributed benchmark scripts to compare LSM layouts
+across workloads, measuring throughput and latency.
 
 [Explore my research](https://steventimes.github.io/#research) · [All repositories](https://github.com/steventimes?tab=repositories) · [Get in touch](mailto:stevenyang0316@gmail.com)

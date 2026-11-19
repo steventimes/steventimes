@@ -3,7 +3,6 @@
 from pathlib import Path
 from xml.etree import ElementTree
 
-
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 PALETTES = {
     "dark": ("#091426", "#EAF3FF", "#9FB4CE", "#62D8E4", "#FFAD87", "#223957"),
@@ -16,7 +15,9 @@ def hero(theme: str, compact: bool) -> str:
     width, height = (640, 320) if compact else (1200, 320)
     margin = 40 if compact else 58
     # A compact composition keeps the name readable on a phone; it isn't a crop.
-    field_transform = "translate(155 100) scale(.40)" if compact else "translate(350 -5) scale(.65)"
+    field_transform = (
+        "translate(155 100) scale(.40)" if compact else "translate(350 -5) scale(.65)"
+    )
     name_y, name_size = (105, 56) if compact else (113, 60)
     subtitle_y = 155 if compact else 166
     field = []
@@ -26,18 +27,26 @@ def hero(theme: str, compact: bool) -> str:
         color = copper if index == 0 else signal
         top = f"M 920 {cy - 65} 1070 {cy} 920 {cy + 65} 770 {cy} Z"
         side = f"M 770 {cy} v 10 l 150 65 150 -65 v -10 l -150 65 Z"
-        field.extend([
-            f'<path d="{side}" fill="{color}" fill-opacity=".06" stroke="{color}" stroke-opacity=".45"/>',
-            f'<path d="{top}" fill="{base}" fill-opacity=".94" stroke="{color}" stroke-width="1.6"/>',
-            f'<path d="M 797 {cy} 920 {cy + 53} 1043 {cy}" fill="none" stroke="{color}" stroke-opacity=".25"/>',
-        ])
+        field.extend(
+            [
+                f'<path d="{side}" fill="{color}" fill-opacity=".06" stroke="{color}" stroke-opacity=".45"/>',
+                f'<path d="{top}" fill="{base}" fill-opacity=".94" stroke="{color}" stroke-width="1.6"/>',
+                f'<path d="M 797 {cy} 920 {cy + 53} 1043 {cy}" fill="none" stroke="{color}" stroke-opacity=".25"/>',
+            ]
+        )
         for pin in range(6):
             x, y = 819 + pin * 18, cy + 28 + pin * 7.8
-            field.append(f'<path d="M {x} {y:.1f} v 4" stroke="{color}" stroke-width="2"/>')
+            field.append(
+                f'<path d="M {x} {y:.1f} v 4" stroke="{color}" stroke-width="2"/>'
+            )
     # A small circuit on the top layer; no monogram or oversized letterform.
-    field.append(f'<path d="M 863 145 920 120 977 145 920 170 Z" fill="{copper}" fill-opacity=".09" stroke="{copper}"/>')
+    field.append(
+        f'<path d="M 863 145 920 120 977 145 920 170 Z" fill="{copper}" fill-opacity=".09" stroke="{copper}"/>'
+    )
     for dx in (-24, 0, 24):
-        field.append(f'<path d="M {920 + dx} {120 + abs(dx) * .44} l 32 14 -32 14 -32 -14 Z" fill="none" stroke="{copper}" stroke-opacity=".3"/>')
+        field.append(
+            f'<path d="M {920 + dx} {120 + abs(dx) * .44} l 32 14 -32 14 -32 -14 Z" fill="none" stroke="{copper}" stroke-opacity=".3"/>'
+        )
     wires = [
         "M 650 335 710 361 770 335 830 361",
         "M 684 389 744 415 830 378 870 395",
@@ -45,10 +54,14 @@ def hero(theme: str, compact: bool) -> str:
     ]
     highlights = []
     for path in wires:
-        field.append(f'<path d="{path}" fill="none" stroke="{signal}" stroke-opacity=".4" stroke-width="1.5"/>')
-        highlights.append(f'<path class="packet" pathLength="100" d="{path}" fill="none" stroke="{signal}" stroke-width="3"/>')
+        field.append(
+            f'<path d="{path}" fill="none" stroke="{signal}" stroke-opacity=".4" stroke-width="1.5"/>'
+        )
+        highlights.append(
+            f'<path class="packet" pathLength="100" d="{path}" fill="none" stroke="{signal}" stroke-width="3"/>'
+        )
     font = "'Trebuchet MS', 'Segoe UI', sans-serif"
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
   <title id="title">Steven Yang</title>
   <desc id="desc">Systems research and developer tools. Floating isometric storage layers with fine circuit traces and a brief pulse of data.</desc>
   <defs>
@@ -93,7 +106,7 @@ def hero(theme: str, compact: bool) -> str:
     <rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="21.5" fill="none" stroke="{grid}"/>
   </g>
 </svg>
-'''
+"""
 
 
 def pipelines(theme: str, compact: bool) -> str:
@@ -102,13 +115,13 @@ def pipelines(theme: str, compact: bool) -> str:
     font = "'Trebuchet MS', 'Segoe UI', sans-serif"
     mono = "'Cascadia Code', Consolas, monospace"
     if compact:
-        content = f'''
+        content = f"""
     <text x="32" y="48" fill="{muted}" font-size="22">PYTHON DATA PIPELINES</text>
     <path d="M 32 85 v 118 h 16" fill="none" stroke="{signal}" stroke-width="3"/>
     <text x="56" y="111" fill="{ink}" font-size="30" font-family="{mono}">flow(records)</text>
     <text x="56" y="156" fill="{signal}" font-size="26" font-family="{mono}">.filter(...).map(...)</text>
     <text x="56" y="201" fill="{copper}" font-size="30" font-family="{mono}">.collect(...)</text>
-    <text x="32" y="252" fill="{muted}" font-size="23">Read records. Transform. Collect.</text>'''
+    <text x="32" y="252" fill="{muted}" font-size="23">Read records. Transform. Collect.</text>"""
     else:
         nodes = [
             (32, "flow(records)", "Read records", ink),
@@ -117,20 +130,20 @@ def pipelines(theme: str, compact: bool) -> str:
         ]
         content = f'<text x="32" y="43" fill="{muted}" font-size="18">PYTHON DATA PIPELINES</text>'
         for x, code, label, color in nodes:
-            content += f'''
+            content += f"""
     <rect x="{x}" y="71" width="360" height="83" rx="10" fill="{base}" stroke="{grid}"/>
     <text x="{x + 20}" y="122" fill="{color}" font-size="24" font-family="{mono}">{code}</text>
-    <text x="{x + 20}" y="194" fill="{muted}" font-size="20">{label}</text>'''
+    <text x="{x + 20}" y="194" fill="{muted}" font-size="20">{label}</text>"""
         for x in (398, 786):
             content += f'<path d="M {x} 112 h 16 m -6 -6 6 6 -6 6" fill="none" stroke="{signal}" stroke-width="2"/>'
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
   <title id="title">fpstreams: lazy Python pipelines</title>
   <desc id="desc">Illustrative pipeline: read records with flow, filter and map them, then collect results. The ellipses stand for user-defined operations.</desc>
   <rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="14" fill="{base}" stroke="{grid}"/>
   <g font-family="{font}">{content}
   </g>
 </svg>
-'''
+"""
 
 
 def main() -> None:
@@ -150,7 +163,9 @@ def main() -> None:
                 assert "infinite" not in svg
                 if name == "hero":
                     assert "prefers-reduced-motion" in svg
-                (ASSETS / f"{name}-{theme}{suffix}.svg").write_text(svg, encoding="utf-8")
+                (ASSETS / f"{name}-{theme}{suffix}.svg").write_text(
+                    svg, encoding="utf-8"
+                )
 
 
 if __name__ == "__main__":

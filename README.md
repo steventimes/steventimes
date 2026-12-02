@@ -57,7 +57,7 @@ The [XERJ Corpus Hub](https://hub.xerj.org/contributors/steventimes) lists a [pi
 VS Code's native notebook editor identify added, modified, and deleted lines,
 including edits you haven't saved yet.
 
-**TypeScript · VS Code** · [Get the extension](https://marketplace.visualstudio.com/items?itemName=StevenYang0316-5274.notebook-git-gutter) · [View source](https://github.com/steventimes/git-for-jupyterNotebook)
+**TypeScript · VS Code** · [Get the extension](https://marketplace.visualstudio.com/items?itemName=StevenYang0316-5274.notebook-git-gutter)
 
 ### [Dependency Checker](https://github.com/steventimes/dependency-checker)
 
@@ -65,7 +65,7 @@ including edits you haven't saved yet.
 packages, locked versions, and usage evidence through a CLI, MCP server, or agent
 skill. Scans parse repository files without running the target project's code.
 
-**Python · MCP** · [Set up for a coding agent](https://github.com/steventimes/dependency-checker#use-with-a-coding-agent) · [View source](https://github.com/steventimes/dependency-checker)
+**Python · MCP** · [Set up for a coding agent](https://github.com/steventimes/dependency-checker#use-with-a-coding-agent)
 
 ### [Soccer Analytics](https://github.com/steventimes/soccer-analytics)
 

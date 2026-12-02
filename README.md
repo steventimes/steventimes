@@ -83,4 +83,6 @@ supervision, working with PhD researchers. I made compaction settings
 configurable in C++ and contributed benchmark scripts to compare LSM layouts
 across workloads, measuring throughput and latency.
 
+[Smart & Scalable Data Systems Lab](https://ssd-brandeis.github.io/)
+
 [Explore my research](https://steventimes.github.io/#research) · [All repositories](https://github.com/steventimes?tab=repositories) · [Get in touch](mailto:stevenyang0316@gmail.com)

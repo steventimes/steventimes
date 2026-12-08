@@ -124,9 +124,7 @@ def main() -> None:
             assert "<script" not in svg and "<foreignObject" not in svg
             assert "infinite" not in svg
             assert "prefers-reduced-motion" in svg
-            (ASSETS / f"hero-{theme}{suffix}.svg").write_text(
-                svg, encoding="utf-8"
-            )
+            (ASSETS / f"hero-{theme}{suffix}.svg").write_text(svg, encoding="utf-8")
 
 
 if __name__ == "__main__":

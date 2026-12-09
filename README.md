@@ -23,7 +23,7 @@ lazy Python pipeline. Rust kernels are available for supported operations.
 **Python · Rust** · [Install from PyPI](https://pypi.org/project/fpstreams/) · [Read the docs](https://steventimes.github.io/fpstreams/) · [Try the playground](https://steventimes.github.io/fpstreams/playground/)
 
 ```sh
-python -m pip install fpstreams==2.5.0
+python -m pip install fpstreams==2.6.0
 ```
 
 ```python

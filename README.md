@@ -25,7 +25,7 @@ lazy Python pipeline. Rust kernels are available for supported operations.
 Requires Python 3.11 or later:
 
 ```sh
-python -m pip install fpstreams==2.6.0
+python -m pip install fpstreams
 ```
 
 ```python
